@@ -6,27 +6,30 @@ I built the first versions of this for pharma sponsor booths at large medical co
 
 | | |
 |---|---|
-| ![Start screen](docs/screenshots/attract.png) Start screen (medical congress theme) | ![Start screen, second theme](docs/screenshots/attract-arena.png) Same screen, pop convention theme |
-| ![Sign-up](docs/screenshots/registration.png) Sign-up with separate consents | ![Board mid-game](docs/screenshots/board-vertice.png) Board mid-game |
-| ![Board mid-game, second theme](docs/screenshots/board-arena.png) Same board state, second theme | ![Win screen](docs/screenshots/win.png) Win screen with score and a bonus question |
-| ![Leaderboard](docs/screenshots/leaderboard.png) Daily leaderboard, names masked | ![Admin stats](docs/screenshots/admin-stats.png) Live numbers for the booth staff |
-| ![AI card generator](docs/screenshots/ai-card-generator.png) Card generator and review queue (demo mode, no AI) | |
+| ![Start screen, Aurora](docs/screenshots/attract-aurora.png) Start screen, dermatology symposium theme. The background follows the finger | ![Start screen, Pixel Play](docs/screenshots/attract-pixel.png) Same screen, indie games fair theme |
+| ![Sign-up](docs/screenshots/registration.png) Sign-up with separate consents | ![Board mid-game, Aurora](docs/screenshots/board-aurora.png) Board mid-game, with a streak of three pairs |
+| ![Board mid-game, Pixel Play](docs/screenshots/board-pixel.png) Same board state, second theme | ![Win screen, Aurora](docs/screenshots/win-aurora.png) Win screen with score, confetti and a bonus question |
+| ![Win screen, Pixel Play](docs/screenshots/win-pixel.png) Win screen, second theme | ![Leaderboard](docs/screenshots/leaderboard.png) Daily leaderboard, names masked |
+| ![Admin stats](docs/screenshots/admin-stats.png) Live numbers for the booth staff | ![AI card generator](docs/screenshots/ai-card-generator.png) Card generator and review queue (demo mode, no AI) |
 
-All names, events and data in the screenshots are fictional. The two sample events are "Congresso Vértice de Cardiologia 2027" and "Arena Pop 2027".
+All names, events and data in the screenshots are fictional. The two sample events are "Simpósio Aurora de Dermatologia 2027" (booth of the fictional "Laboratório Lúmen", with general skin-care reminders) and "Pixel Play Festival 2027" (an indie games fair, with original pixel art). The animated screens were captured with `?still=1`, which freezes one frame.
 
 ## Features
 
 **Kiosk**
 
-- Start screen that the kiosk always returns to. After a configurable time without a touch, the visitor is asked once and then the session resets and the unfinished game is recorded as abandoned.
+- Start screen that the kiosk always returns to. Its background is drawn on a canvas and reacts to touch: soft light that follows the finger in one theme, a grid of pixels that lights up in the other. With nobody touching, it keeps moving on its own. After a configurable time without a touch, the visitor is asked once and then the session resets and the unfinished game is recorded as abandoned.
 - Sign-up with name and e-mail. The privacy consent is required; the consent to be contacted is a separate, optional checkbox.
-- 3x4 or 4x4 board with a flip animation. With `prefers-reduced-motion`, cards swap faces without any movement.
+- 3x4 or 4x4 board with a 3D card flip. A card starts to turn the moment it is touched, while the server answers. A tap made during a request or while a failed pair is still on show is kept and played next, so no tap is lost or delayed.
+- Feedback on every outcome: a found pair swells and throws a few particles, a failed attempt shakes and gets a labelled cross, pairs found in a row show a streak counter (display only, the score ignores it), and the last pair makes the whole board hop.
 - Error limit and countdown. The server owns the deck and the clock: the browser learns what a card is only when it is flipped.
 - Matched pairs stay open and their one-line message stays on a panel beside the board, so the sponsor's message is read more than once.
-- Win and lose screens with the score, the position of the day and one bonus question.
+- Win and lose screens with the score counting up, the position of the day and one bonus question. A win gets confetti.
 - Daily leaderboard that shows the first name and one initial ("Mariana L."). E-mails never reach a kiosk screen.
 - Touch targets of at least 64 px, visible focus, labels on every card for screen readers, and no state shown by color alone (matched pairs and failed attempts carry an icon and a word).
 - Two themes selected in the admin. A theme is a block of CSS variables plus an entry in `config/themes.php`.
+- With `prefers-reduced-motion` nothing moves: cards swap faces at once, the background is a single still frame, and there are no particles.
+- Two easter eggs. Hints: the start screen knows a classic cheat code (arrow keys then B and A, or swipes then two taps), and the event name does not like being tapped many times in a row.
 - Every interface text lives in `lang/pt-BR.php`. The interface is in Brazilian Portuguese.
 - System fonts and no external requests, because booth kiosks are often offline.
 
@@ -83,13 +86,13 @@ Environment variables:
 | Variable | Default | Purpose |
 |---|---|---|
 | `GAME_ADMIN_PIN` | `1234` | PIN for `/admin/`. Five wrong attempts lock the login for 60 seconds. |
-| `GAME_THEME` | `vertice` | Theme used until one is saved in the admin (`vertice` or `arena`). |
+| `GAME_THEME` | `aurora` | Theme used until one is saved in the admin (`aurora` or `pixel`). |
 | `GAME_DB` | `storage/game.sqlite` | Database file. |
 | `GAME_UPLOADS` | `storage/uploads` | Where uploaded card images are stored. |
 | `GAME_TZ` | `America/Sao_Paulo` | Time zone for the daily leaderboard. |
 | `GAME_AI_MODEL` | `claude-opus-5-5` | Model used by `ClaudeClient`. |
 | `ANTHROPIC_API_KEY` | none | Enables `ClaudeClient` when the SDK is installed. |
-| `GAME_DEMO` | off | `1` enables `?theme=` and `?demo=mid` / `?demo=win` and skips the admin PIN. For screenshots only. Never set it at an event. |
+| `GAME_DEMO` | off | `1` enables `?theme=`, `?demo=mid` / `?demo=win` and `?still=1` (no animation, one final frame) and skips the admin PIN. For screenshots only. Never set it at an event. |
 
 Board size, error limit, time limit and inactivity timeout are set in the admin. To add an event, add an entry to `config/themes.php` and a `[data-theme="..."]` block of variables in `public/style.css`.
 
@@ -99,7 +102,7 @@ Board size, error limit, time limit and inactivity timeout are set in the admin.
 php tests/run.php
 ```
 
-A dependency-free runner. It covers: shuffles keep complete pairs, flips and the error limit, scoring, name masking, the leaderboard and stats carrying no personal data, invented and paraphrased quotes being dropped, drafts never being dealt into a game, `DemoClient` output, and upload validation.
+A dependency-free runner. It covers: shuffles keep complete pairs, flips and the error limit, the streak counter, scoring, name masking, the leaderboard and stats carrying no personal data, invented and paraphrased quotes being dropped, drafts never being dealt into a game, `DemoClient` output, and upload validation.
 
 ## Security notes
 
@@ -119,6 +122,7 @@ config/themes.php      events and their texts
 database/              schema, sample cards, sample material
 lang/pt-BR.php         interface strings
 public/                kiosk pages, game API, admin
+public/app.js          board, clock, canvas background, particles, easter eggs
 src/Game.php           rules: deal, flip, score, name masking
 src/Repo.php           queries, leaderboard, aggregates
 src/Ai/                AiClient, ClaudeClient, DemoClient, CardGenerator

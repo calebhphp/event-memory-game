@@ -8,12 +8,15 @@ declare(strict_types=1);
  */
 function kiosk_top(string $title, string $screen, bool $idle = true, string $headerRight = ''): void
 {
+    global $config;
     $theme = theme();
-    echo '<!doctype html><html lang="pt-BR" data-theme="' . e(theme_key()) . '"><head><meta charset="utf-8">'
+    // Demo mode only: ?still=1 skips every animation so a screenshot shows the final frame.
+    $still = $config['demo'] && isset($_GET['still']);
+    echo '<!doctype html><html lang="pt-BR" data-theme="' . e(theme_key()) . '"' . ($still ? ' class="is-still"' : '') . '><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($title) . ' | ' . e($theme['event']) . '</title>'
         . '<link rel="stylesheet" href="/style.css"></head>'
-        . '<body class="screen-' . e($screen) . '" data-csrf="' . csrf_token() . '"' . ($idle ? ' data-idle="' . (int) setting('idle_seconds') . '"' : '') . '>'
+        . '<body class="screen-' . e($screen) . '" data-csrf="' . csrf_token() . '" data-egg="' . e(t('egg.unlocked')) . '"' . ($idle ? ' data-idle="' . (int) setting('idle_seconds') . '"' : '') . '>'
         . '<header class="bar"><div class="brand"><strong>' . e($theme['event']) . '</strong><span>' . e($theme['host']) . '</span></div>'
         . $headerRight . '</header>';
 }

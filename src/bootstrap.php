@@ -21,7 +21,7 @@ $config = [
     'db_path'    => getenv('GAME_DB') ?: __DIR__ . '/../storage/game.sqlite',
     'upload_dir' => getenv('GAME_UPLOADS') ?: __DIR__ . '/../storage/uploads',
     'admin_pin'  => getenv('GAME_ADMIN_PIN') ?: '1234',
-    'theme'      => getenv('GAME_THEME') ?: 'vertice',
+    'theme'      => getenv('GAME_THEME') ?: 'aurora',
     'timezone'   => getenv('GAME_TZ') ?: 'America/Sao_Paulo',
     'ai_model'   => getenv('GAME_AI_MODEL') ?: 'claude-opus-5-5',
     // Demo mode exists for screenshots and local walkthroughs only: it unlocks

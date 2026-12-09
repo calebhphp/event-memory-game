@@ -22,6 +22,7 @@ $cards = Repo::cardsByIds(db(), array_merge($state['matched'], array_map(static 
 $total = (int) $game['pairs_total'];
 $found = count($state['matched']);
 $left = Repo::secondsLeft($game);
+$streak = (int) ($state['streak'] ?? 0);
 $latest = $found > 0 ? $cards[end($state['matched'])] : null;
 $firstName = explode(' ', Game::maskName($game['player_name']))[0];
 
@@ -54,7 +55,10 @@ kiosk_top(t('play.title'), 'play', true, $hud);
   </div>
 
   <aside class="rail" aria-labelledby="rail-title">
-    <h2 id="rail-title"><?= e($theme['rail']) ?></h2>
+    <div class="rail-head">
+      <h2 id="rail-title"><?= e($theme['rail']) ?></h2>
+      <p class="streak" id="streak"<?= $streak >= 2 ? '' : ' hidden' ?>><?= e(t('play.streak')) ?> <b>&times;<span id="streak-n"><?= $streak ?></span></b></p>
+    </div>
     <div class="latest<?= $latest ? '' : ' is-empty' ?>" id="latest" aria-live="polite">
       <?php if ($latest) { ?>
         <?= card_face_html($latest) ?><p><?= e($latest['fact']) ?></p>

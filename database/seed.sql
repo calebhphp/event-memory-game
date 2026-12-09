@@ -1,22 +1,22 @@
--- Fictional sample content for two fictional events. General wellness reminders, not medical advice.
+-- Fictional sample content for two fictional events. General skin-care reminders, not medical advice.
 INSERT INTO cards (deck, title, fact, image, status, origin, created_at) VALUES
-('vertice', 'Pressão arterial', 'Meça em repouso, sentado, com o braço apoiado na altura do coração.', 'art/v-pressao.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('vertice', 'Movimento', 'Adultos precisam de pelo menos 150 minutos de atividade moderada por semana.', 'art/v-movimento.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('vertice', 'Sono', 'Adultos precisam de 7 a 9 horas de sono por noite.', 'art/v-sono.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('vertice', 'Sal', 'A OMS recomenda menos de 5 g de sal por dia, cerca de uma colher de chá.', 'art/v-sal.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('vertice', 'Tabagismo', 'Parar de fumar reduz o risco cardiovascular em qualquer idade.', 'art/v-tabagismo.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('vertice', 'Colesterol', 'Um exame de sangue simples mede o colesterol LDL e o HDL.', 'art/v-colesterol.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('vertice', 'Frutas e verduras', 'Cinco porções por dia é a meta recomendada pela OMS.', 'art/v-frutas.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('vertice', 'Check-up', 'Conheça seus números: pressão, glicemia e colesterol.', 'art/v-checkup.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Robô', 'Batalha de robôs: sábado, 15h, no Palco B.', 'art/a-robo.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Foguete', 'Painel sobre viagens espaciais na ficção: domingo, 11h.', 'art/a-foguete.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Dado de 20 lados', 'Mesas de RPG abertas o dia todo no Pavilhão 2.', 'art/a-dado.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Controle', 'Campeonato de jogos retrô: inscrições no balcão azul.', 'art/a-controle.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Espada', 'Oficina de espadas de espuma para cosplay: sábado, 14h.', 'art/a-espada.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Poção', 'Concurso de cosplay: final no domingo, 18h.', 'art/a-pocao.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Planeta', 'Feira de quadrinhos independentes no Beco dos Artistas.', 'art/a-planeta.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Coroa', 'O melhor resultado do dia aparece no telão da arena.', 'art/a-coroa.svg', 'aprovada', 'manual', '2027-01-01 09:00:00');
+('aurora', 'Protetor solar', 'Use FPS 30 ou mais todos os dias, mesmo com o céu nublado.', 'art/aurora-protetor.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('aurora', 'Reaplicação', 'Ao ar livre, reaplique o protetor a cada 2 horas e depois de nadar ou suar.', 'art/aurora-reaplicacao.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('aurora', 'Hidratação', 'Passe o hidratante com a pele ainda úmida, logo depois do banho.', 'art/aurora-hidratacao.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('aurora', 'Sono', 'Adultos precisam de 7 a 9 horas de sono por noite.', 'art/aurora-sono.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('aurora', 'Sombra', 'Entre 10h e 16h o sol é mais forte. Prefira a sombra.', 'art/aurora-sombra.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('aurora', 'Chapéu', 'Chapéu de aba larga protege o rosto, as orelhas e a nuca.', 'art/aurora-chapeu.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('aurora', 'Banho morno', 'Banhos mornos e rápidos ressecam menos a pele do que banhos quentes.', 'art/aurora-banho.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('aurora', 'Pintas', 'Pinta que muda de cor, forma ou tamanho pede uma consulta com dermatologista.', 'art/aurora-pintas.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Joystick', 'Arcade livre: 20 máquinas de estúdios independentes no Galpão A.', 'art/pixel-joystick.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Coração', 'Game jam relâmpago: 3 horas para criar um jogo. Sábado, 10h.', 'art/pixel-coracao.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Ficha', 'Cada demo jogada vale uma ficha para o sorteio das 19h.', 'art/pixel-ficha.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Cartucho', 'Feira de troca de cartuchos e jogos usados no Galpão B.', 'art/pixel-cartucho.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Nave', 'Campeonato de jogos de nave: eliminatórias no domingo, 14h.', 'art/pixel-nave.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Gosma', 'Oficina de pixel art para iniciantes: sábado, 16h.', 'art/pixel-gosma.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Chave', 'Demos inéditas são liberadas a cada hora cheia no Palco Central.', 'art/pixel-chave.svg', 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Troféu', 'O melhor resultado do dia leva o troféu Pixel de Ouro.', 'art/pixel-trofeu.svg', 'aprovada', 'manual', '2027-01-01 09:00:00');
 
 INSERT INTO quiz_questions (deck, question, options, answer_index, status, origin, created_at) VALUES
-('vertice', 'Quantos minutos de atividade moderada por semana são indicados para adultos?', '["Pelo menos 30","Pelo menos 150","Pelo menos 600"]', 1, 'aprovada', 'manual', '2027-01-01 09:00:00'),
-('arena', 'Onde ficam as mesas de RPG?', '["No Palco B","No Pavilhão 2","No Beco dos Artistas"]', 1, 'aprovada', 'manual', '2027-01-01 09:00:00');
+('aurora', 'Ao ar livre, de quanto em quanto tempo o protetor deve ser reaplicado?', '["A cada 2 horas","Uma vez por dia","Só depois do almoço"]', 0, 'aprovada', 'manual', '2027-01-01 09:00:00'),
+('pixel', 'Onde fica o arcade livre?', '["No Galpão A","No Galpão B","No Palco Central"]', 0, 'aprovada', 'manual', '2027-01-01 09:00:00');

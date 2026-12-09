@@ -36,7 +36,7 @@ $names = ['Mariana Souza', 'Rafael Antunes', 'Beatriz Lemos', 'Caio Figueira', '
 $random = new \Random\Randomizer(new \Random\Engine\Mt19937(2027));
 $now = strtotime("today 17:40"); // a booth afternoon, whatever time the script runs
 
-foreach (['vertice', 'arena'] as $deck) {
+foreach (['aurora', 'pixel'] as $deck) {
     foreach ($names as $i => $name) {
         $email = strtolower(preg_replace('/[^a-z]+/i', '.', iconv('UTF-8', 'ASCII//TRANSLIT', $name))) . '@example.com';
         $playerId = Repo::createPlayer($db, $name, $email, $random->getInt(1, 10) <= 6);
@@ -69,7 +69,7 @@ foreach (['vertice', 'arena'] as $deck) {
         }
     }
 
-    if ($deck !== "vertice") {
+    if ($deck !== "aurora") {
         continue;
     }
     // A few drafts waiting in the review queue, produced by the offline demo client.

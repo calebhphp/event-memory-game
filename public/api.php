@@ -36,6 +36,7 @@ $response = [
     'status'    => $game['status'],
     'errors'    => $game['state']['errors'],
     'found'     => count($game['state']['matched']),
+    'streak'    => $game['state']['streak'] ?? 0,
 ];
 if (isset($result['pair'])) {
     $card = Repo::cardsByIds(db(), [$result['pair']])[$result['pair']];

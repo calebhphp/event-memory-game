@@ -96,6 +96,14 @@ foreach (positions($state) as $pair) {
     [$state] = Game::flip($state, $pair[1]);
 }
 check('finding every pair wins the game', $state['status'] === 'won' && $state['errors'] === 0);
+check('matches in a row build a streak', $state['streak'] === 2);
+$streak = Game::newState([1, 2, 3], 3, 9);
+$at = positions($streak);
+foreach ([$at[1][0], $at[1][1], $at[2][0], $at[3][0]] as $pos) {
+    [$streak] = Game::flip($streak, $pos);
+}
+check('a miss resets the streak', $streak['streak'] === 0 && $streak['matched'] === [1]);
+check('the streak never changes the score', Game::score(2, 0, 3, 10, true) === 200 + 20 + 75);
 check('running out of time loses a game in progress', Game::timeOut(Game::newState([1, 2], 3, 5))['status'] === 'lost');
 check('running out of time does not undo a win', Game::timeOut($state)['status'] === 'won');
 
@@ -114,23 +122,23 @@ check('an empty name stays empty', Game::maskName('   ') === '');
 
 $db = freshDb();
 $playerId = Repo::createPlayer($db, 'Helena Prado Martins', 'helena@example.com', true);
-$gameId = Repo::startGame($db, $playerId, 'vertice', 6, 6, 90, 3);
+$gameId = Repo::startGame($db, $playerId, 'aurora', 6, 6, 90, 3);
 $game = Repo::game($db, $gameId);
 foreach (positions($game['state']) as $pair) {
     [$game] = Repo::flip($db, $game, $pair[0]);
     [$game] = Repo::flip($db, $game, $pair[1]);
 }
-$board = Repo::leaderboard($db, 'vertice', date('Y-m-d'));
+$board = Repo::leaderboard($db, 'aurora', date('Y-m-d'));
 check('the leaderboard shows the masked name only', count($board) === 1 && $board[0]['name'] === 'Helena M.');
 check('the leaderboard row carries no e-mail', !array_key_exists('email', $board[0]));
 check('a finished game stores its score', $game['status'] === 'won' && $game['score'] >= 600 + 150);
-check('the daily leaderboard ignores other days', Repo::leaderboard($db, 'vertice', '2020-01-01') === []);
+check('the daily leaderboard ignores other days', Repo::leaderboard($db, 'aurora', '2020-01-01') === []);
 
-$late = Repo::game($db, Repo::startGame($db, $playerId, 'vertice', 6, 6, 90, 4));
+$late = Repo::game($db, Repo::startGame($db, $playerId, 'aurora', 6, 6, 90, 4));
 [$late, $r] = Repo::flip($db, $late, 0, strtotime($late['started_at']) + 200);
 check('a flip after the time limit ends the game as lost', $r['outcome'] === 'timeout' && $late['status'] === 'lost');
 
-$stats = Repo::stats($db, 'vertice');
+$stats = Repo::stats($db, 'aurora');
 check('stats: 2 plays, 1 win, 50% completion', $stats['plays'] === 2 && $stats['won'] === 1 && $stats['completion_rate'] === 50.0);
 check('stats hold no personal data', !str_contains(json_encode($stats), 'Helena') && !str_contains(json_encode($stats), 'example.com'));
 
@@ -163,26 +171,26 @@ check('a quote differing only in case is not verbatim', !CardGenerator::quoteIsI
 
 echo "Drafts never reach a game\n";
 $db = freshDb();
-$before = array_column(Repo::approvedCards($db, 'vertice'), 'id');
-Repo::saveDrafts($db, 'vertice', $checked['cards'], $checked['quiz'], 'ia');
-$drafts = array_map('intval', array_column(Repo::cards($db, 'vertice', ['rascunho']), 'id'));
+$before = array_column(Repo::approvedCards($db, 'aurora'), 'id');
+Repo::saveDrafts($db, 'aurora', $checked['cards'], $checked['quiz'], 'ia');
+$drafts = array_map('intval', array_column(Repo::cards($db, 'aurora', ['rascunho']), 'id'));
 check('generated cards are stored as drafts', count($drafts) === 2);
-check('generated quiz questions are stored as drafts', count(Repo::quiz($db, 'vertice', ['rascunho'])) === 1 && count(Repo::quiz($db, 'vertice', ['aprovada'])) === 1);
-check('drafts are not in the approved list', array_column(Repo::approvedCards($db, 'vertice'), 'id') === $before);
+check('generated quiz questions are stored as drafts', count(Repo::quiz($db, 'aurora', ['rascunho'])) === 1 && count(Repo::quiz($db, 'aurora', ['aprovada'])) === 1);
+check('drafts are not in the approved list', array_column(Repo::approvedCards($db, 'aurora'), 'id') === $before);
 $playerId = Repo::createPlayer($db, 'Teste', 'teste@example.com', false);
 $leaked = false;
 for ($i = 0; $i < 60; $i++) {
-    $state = Repo::game($db, Repo::startGame($db, $playerId, 'vertice', 8, 6, 90))['state'];
+    $state = Repo::game($db, Repo::startGame($db, $playerId, 'aurora', 8, 6, 90))['state'];
     $leaked = $leaked || array_intersect($state['deck'], $drafts) !== [];
 }
 check('60 dealt games contain no draft card', !$leaked);
-$db->exec("UPDATE cards SET status = 'arquivada' WHERE deck = 'vertice' AND status = 'aprovada' AND id > 2");
-$state = Repo::game($db, Repo::startGame($db, $playerId, 'vertice', 8, 6, 90))['state'];
+$db->exec("UPDATE cards SET status = 'arquivada' WHERE deck = 'aurora' AND status = 'aprovada' AND id > 2");
+$state = Repo::game($db, Repo::startGame($db, $playerId, 'aurora', 8, 6, 90))['state'];
 check('with only 2 approved pairs the game uses 2, never a draft', count($state['deck']) === 4 && array_intersect($state['deck'], $drafts) === []);
-$db->exec("UPDATE cards SET status = 'arquivada' WHERE deck = 'vertice' AND status = 'aprovada'");
-check('with no approved pairs no game starts', Repo::startGame($db, $playerId, 'vertice', 8, 6, 90) === null);
+$db->exec("UPDATE cards SET status = 'arquivada' WHERE deck = 'aurora' AND status = 'aprovada'");
+check('with no approved pairs no game starts', Repo::startGame($db, $playerId, 'aurora', 8, 6, 90) === null);
 $db->prepare("UPDATE cards SET status = 'aprovada' WHERE id IN (?, ?)")->execute($drafts);
-$state = Repo::game($db, Repo::startGame($db, $playerId, 'vertice', 8, 6, 90))['state'];
+$state = Repo::game($db, Repo::startGame($db, $playerId, 'aurora', 8, 6, 90))['state'];
 check('after human approval the cards can be dealt', array_values(array_unique($state['deck'])) != [] && array_diff($state['deck'], $drafts) === []);
 
 echo "DemoClient\n";
@@ -195,10 +203,10 @@ check('it proposes the requested number of cards', count($out['cards']) === 4);
 check('it proposes 3 quiz questions', count($out['quiz']) === 3);
 check('every demo proposal survives the quote check', CardGenerator::verify($out, $sample)['dropped'] === 0);
 check('titles are short', max(array_map(static fn (array $c): int => mb_strlen($c['title']), $out['cards'])) <= 40);
-check('the first card comes from the first sentence', $out['cards'][0]['title'] === 'Caminhada diária');
+check('the first card comes from the first sentence', $out['cards'][0]['title'] === 'Protetor solar');
 check('each quiz answer points at an existing option', array_filter($out['quiz'], static fn (array $q): bool => !isset($q['options'][$q['answer_index']])) === []);
 check('too little material gives no cards instead of filler', $demo->proposeCards('Texto curto.', 4)['cards'] === []);
-$report = $demo->eventReport('Evento Teste', Repo::stats(freshDb(), 'vertice'));
+$report = $demo->eventReport('Evento Teste', Repo::stats(freshDb(), 'aurora'));
 check('the demo report is built from the aggregates', str_contains($report, 'Evento Teste') && str_contains($report, '0 partidas'));
 
 echo "Uploads\n";

@@ -17,7 +17,6 @@ $top = Repo::leaderboard(db(), theme_key(), date('Y-m-d'), 3);
 kiosk_top(t('attract.title'), 'attract', false);
 ?>
 <main class="attract">
-  <svg class="trace" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36h640l12-8 12 8h28l10-30 14 50 12-20h36l14-12 14 12h120l12-8 12 8h28l10-30 14 50 12-20h36l14-12 14 12H1200" pathLength="1"/></svg>
   <div class="attract-copy">
     <h1><?= e($theme['headline']) ?></h1>
     <p class="lead"><?= e($theme['pitch']) ?></p>
@@ -25,7 +24,7 @@ kiosk_top(t('attract.title'), 'attract', false);
   </div>
 
   <div class="attract-stage" aria-hidden="true">
-    <div class="fan">
+    <div class="fan" id="fan">
       <span class="card fan-a"><span class="card-inner"><span class="card-back"><span class="card-num">1</span></span><span class="card-face"></span></span></span>
       <?php foreach ($cards as $i => $card) { ?>
       <span class="card is-open fan-<?= $i === 0 ? 'b' : 'c' ?>"><span class="card-inner"><span class="card-back"><span class="card-num"><?= $i + 2 ?></span></span><span class="card-face"><?= card_face_html($card) ?></span></span></span>

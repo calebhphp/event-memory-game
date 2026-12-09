@@ -31,6 +31,7 @@ final class Game
             'mismatch'   => false,   // true while the two open cards are a failed attempt
             'matched'    => [],      // pair ids, in the order they were found
             'errors'     => 0,
+            'streak'     => 0,       // matches in a row; display only, the score ignores it
             'max_errors' => max(1, $maxErrors),
             'misses'     => [],      // pair id => times it was part of a failed attempt
             'status'     => 'playing',
@@ -66,6 +67,7 @@ final class Game
         $first = $state['deck'][$positions[0]];
         if ($first === $pair) {
             $state['matched'][] = $pair;
+            $state['streak'] = ($state['streak'] ?? 0) + 1;
             $state['open'] = [];
             if (count($state['matched']) * 2 === count($state['deck'])) {
                 $state['status'] = 'won';
@@ -76,6 +78,7 @@ final class Game
 
         $state['mismatch'] = true;
         $state['errors']++;
+        $state['streak'] = 0;
         foreach ([$first, $pair] as $missed) {
             $state['misses'][$missed] = ($state['misses'][$missed] ?? 0) + 1;
         }

@@ -33,7 +33,7 @@ kiosk_top(t($won ? 'result.won_title' : 'result.lost_title'), 'result');
     <p class="result-state"><?= icon($won ? 'trophy' : ($timedOut ? 'clock' : 'x'), 36) ?><?= e(t($won ? 'result.won_state' : ($timedOut ? 'result.timeout_state' : 'result.lost_state'))) ?></p>
     <h1><?= e(t($won ? 'result.won_heading' : 'result.lost_heading', ['name' => $firstName])) ?></h1>
     <div class="score">
-      <strong><?= (int) $game['score'] ?></strong><span><?= e(t('result.points')) ?></span>
+      <strong id="score"><?= (int) $game['score'] ?></strong><span><?= e(t('result.points')) ?></span>
     </div>
     <dl class="facts">
       <div><dt><?= icon('pairs') ?><?= e(t('play.pairs')) ?></dt><dd><?= (int) $game['pairs_found'] ?> <?= e(t('of')) ?> <?= (int) $game['pairs_total'] ?></dd></div>

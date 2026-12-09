@@ -2,8 +2,8 @@
    it is used on a laptop behind the booth, not on the kiosk. */
 
 :root {
-  --bg: #f1f2f6; --ink: #1c2033; --muted: #555b73; --panel: #ffffff; --line: #d5d9e6;
-  --side: #1c2033; --side-ink: #eceef8; --accent: #2a44c9; --ok: #0b6b4f; --warn: #94380a;
+  --bg: #f4f1ec; --ink: #16302c; --muted: #4a5a56; --panel: #ffffff; --line: #d9d2c6;
+  --side: #0f3a35; --side-ink: #eef5f2; --accent: #0f5f4a; --ok: #0b6b4f; --warn: #94380a;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }

@@ -19,6 +19,8 @@ return [
     'card.badge_matched' => 'Par',
     'card.badge_miss'    => 'Não é par',
 
+    'egg.unlocked' => 'Verso secreto liberado para a próxima partida.',
+
     'attract.title'      => 'Jogo da memória',
     'attract.cta'        => 'Toque para jogar',
     'attract.rank_title' => 'Melhores de hoje',
@@ -47,6 +49,7 @@ return [
     'play.time'           => 'Tempo',
     'play.errors'         => 'Erros',
     'play.pairs'          => 'Pares',
+    'play.streak'         => 'Sequência',
     'play.rail_empty'     => 'Vire duas cartas iguais. O que você encontrar fica aberto aqui.',
     'play.say_match'      => 'Par encontrado: {title}. {fact}',
     'play.say_miss'       => 'Não é par. As cartas vão fechar.',
