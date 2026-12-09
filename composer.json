@@ -1,0 +1,16 @@
+{
+    "name": "matheusvillanova/event-memory-game",
+    "description": "Touch-screen memory game for event booths, with an admin panel and an AI card generator that requires human approval.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo_sqlite": "*",
+        "ext-mbstring": "*",
+        "ext-fileinfo": "*",
+        "anthropic-ai/sdk": "^1.0"
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}
